@@ -129,8 +129,8 @@ const piece = (name: string) => pixelPieces.find((o) => o.name === name)?.price 
     </p>
     <ul class="mt-10 grid gap-8 md:grid-cols-3">
       {
-        work.map((w, i) => (
-          <li class:list={["sticker flex flex-col overflow-hidden bg-card", i === 1 ? "md:translate-y-6" : ""]}>
+        work.map((w) => (
+          <li class="sticker flex flex-col overflow-hidden bg-card">
             {w.image && (
               <img
                 src={w.image}
@@ -149,7 +149,7 @@ const piece = (name: string) => pixelPieces.find((o) => o.name === name)?.price 
                   {w.highlights.map((h) => (
                     <li class="flex gap-3">
                       <span aria-hidden="true" class="font-bold">1x</span>
-                      <span>{h}</span>
+                      <span><strong class="block">{h.label}</strong>{h.does}</span>
                     </li>
                   ))}
                 </ul>

@@ -25,8 +25,8 @@ export type WorkItem = {
   url: string;
   // Screenshot under public/, 16:9. Empty hides the picture.
   image?: string;
-  // Three short lines on what was built, for the home page card.
-  highlights?: string[];
+  // What was built, for the home page card: the piece in plain terms, then what it does for the owner.
+  highlights?: { label: string; does: string }[];
   // What the build includes, grouped by who uses it. Only list what was actually shipped.
   features?: { group: string; items: string[] }[];
 };
@@ -384,7 +384,12 @@ export const work: WorkItem[] = [
       "Mobile car detailing in Charlotte. Customers pick a package priced by their vehicle, choose a time, place and detailer, and their card is only charged once the detailer confirms. Gift certificates and referral credit are built in.",
     url: "https://mintcoupe.com",
     image: "/work/mint-coupe.webp",
-    highlights: ["Stripe holds the card, charges only when a detailer accepts", "Twilio masks every call and text so real numbers stay private", "Customer, detailer and owner apps on one live database"],
+    highlights: [
+      { label: "Stripe payments", does: "Card held at booking, charged only when a detailer accepts. Detailers get paid out automatically." },
+      { label: "Twilio calls and texts", does: "Masked numbers both ways, auto-calls to detailers for new jobs, reminders, and A2P texting registration with STOP and HELP handled." },
+      { label: "Google sign-in", does: "One-tap accounts with phone verification." },
+      { label: "Three apps, one database", does: "Customer, detailer and owner apps all see the same live bookings." },
+    ],
     features: [
       {
         group: "Customer booking",
@@ -472,7 +477,12 @@ export const work: WorkItem[] = [
       "Nancy Turner's resume writing service, moved off Wix with nothing lost. A guided order form with resume upload, PayPal checkout tied to each order, a free resume review, and a dashboard where every order moves from paid to delivered, with her own emails one click away.",
     url: "https://resume-pro-nc.blake-499.workers.dev",
     image: "/work/resume-pro-nc.webp",
-    highlights: ["Order form, file upload and PayPal checkout in one flow", "PayPal confirms payment, the site emails both sides on its own", "Every morning a scheduled job emails her the day's to-do list"],
+    highlights: [
+      { label: "PayPal checkout", does: "Clients pay the exact order total. The order marks itself paid and a receipt goes out." },
+      { label: "Automatic emails", does: "Order received, payment reminders, and a 7 AM to-do list for the owner every weekday." },
+      { label: "Wix move", does: "Moved off Wix with all 40+ old links still landing on the right page." },
+      { label: "Owner dashboard", does: "Every order tracked from paid to delivered, with each client's files and messages in one place." },
+    ],
     features: [
       {
         group: "For clients",
@@ -512,9 +522,14 @@ export const work: WorkItem[] = [
     kind: "Sports card shop + owner portal",
     summary:
       "A Charlotte graded sports card seller. Every card sits in its own lit display case that flips to the back and shines like a refractor. The owner adds cards from his phone in seconds, and buyers can check out, make an offer or message him on Instagram.",
-    url: "https://chromerabilia.blake-499.workers.dev",
+    url: "https://chromerabilia.com",
     image: "/work/chromerabilia.webp",
-    highlights: ["Snap a phone photo, image processing crops it to the slab", "Type a PSA cert number, the PSA API fills in the card details", "PayPal checkout, offer inbox and Instagram DMs in one portal"],
+    highlights: [
+      { label: "PayPal checkout", does: "Buyers pay for cards that ship, no back and forth." },
+      { label: "PSA API", does: "Type a cert number and the card's name, year, set and grade fill in on their own." },
+      { label: "Photo auto-crop", does: "A quick phone photo gets cropped to the slab, even on a cluttered table." },
+      { label: "Offers and Instagram", does: "Make-an-offer inbox, plus a button that opens his Instagram DMs with the message ready." },
+    ],
     features: [
       {
         group: "Shop",
@@ -546,7 +561,12 @@ export const work: WorkItem[] = [
       "Refrigerated smart vending from a family in Belmont, NC. A light, friendly site built on the owners' own flier, a form for businesses that want a machine, and a private login where the owners track host requests and bulk prices.",
     url: "https://oogum-vending.blake-499.workers.dev",
     image: "/work/oogum-vending.webp",
-    highlights: ["Costco, Sam's, Walmart, Target and Amazon prices side by side, per unit", "A Google Shopping API pull every Monday flags the best deals", "Plans which stores to hit so restocking takes the fewest trips"],
+    highlights: [
+      { label: "Google Shopping API", does: "Online store prices pulled in every Monday, with the best deals flagged." },
+      { label: "Price comparison", does: "Costco, Sam's, Walmart, Target and Amazon side by side, per unit." },
+      { label: "Trip planner", does: "Picks the fewest store stops for the best prices." },
+      { label: "Host request form", does: "Businesses ask for a machine, and every request is saved in the owner hub." },
+    ],
     features: [
       {
         group: "Public site",
