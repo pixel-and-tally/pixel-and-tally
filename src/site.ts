@@ -466,38 +466,6 @@ export const work: WorkItem[] = [
     ],
   },
   {
-    name: "Oogum Vending",
-    kind: "Family business site + owner hub",
-    summary:
-      "Refrigerated smart vending from a family in Belmont, NC. A light, friendly site built on the owners' own flier, a form for businesses that want a machine, and a private login where the owners track host requests and bulk prices.",
-    url: "https://oogum-vending.blake-499.workers.dev",
-    image: "/work/oogum-vending.webp",
-    highlights: ["Costco, Sam's, Walmart, Target and Amazon prices side by side, per unit", "A Google Shopping API pull every Monday flags the best deals", "Plans which stores to hit so restocking takes the fewest trips"],
-    features: [
-      {
-        group: "Public site",
-        items: [
-          "Built from the owners' own flier and its five cornerstones",
-          "Host-a-machine request form for businesses that want one",
-          "Call picker for a quick phone call, with an add-to-calendar file",
-        ],
-      },
-      {
-        group: "Owner hub",
-        items: [
-          "Private login for both owners, with passwords they change themselves",
-          "Every host request saved and tracked",
-          "Log bulk prices from Costco, Sam's Club, Walmart, Target and Amazon; it shows the cheapest store per unit",
-          "Watch list of up to 20 items, compared per unit even when pack sizes differ",
-          "Online store prices pulled in through a Google Shopping connection every Monday morning, or on a Refresh tap",
-          "Sales that beat every other price get called out",
-          "Shopping trip planner: the fewest store stops for the best prices, and what skipping a store would cost",
-          "Settings page so the owners update their own site details, no call to me needed",
-        ],
-      },
-    ],
-  },
-  {
     name: "Resume Pro NC",
     kind: "Wix rebuild + client portal",
     summary:
@@ -567,6 +535,38 @@ export const work: WorkItem[] = [
           "Choose per card: ship it, inquiry only, or Vault",
           "Orders and offers each in their own inbox",
           "Settings to change his own contact details, Instagram, Zelle, shipping and password",
+        ],
+      },
+    ],
+  },
+  {
+    name: "Oogum Vending",
+    kind: "Family business site + owner hub",
+    summary:
+      "Refrigerated smart vending from a family in Belmont, NC. A light, friendly site built on the owners' own flier, a form for businesses that want a machine, and a private login where the owners track host requests and bulk prices.",
+    url: "https://oogum-vending.blake-499.workers.dev",
+    image: "/work/oogum-vending.webp",
+    highlights: ["Costco, Sam's, Walmart, Target and Amazon prices side by side, per unit", "A Google Shopping API pull every Monday flags the best deals", "Plans which stores to hit so restocking takes the fewest trips"],
+    features: [
+      {
+        group: "Public site",
+        items: [
+          "Built from the owners' own flier and its five cornerstones",
+          "Host-a-machine request form for businesses that want one",
+          "Call picker for a quick phone call, with an add-to-calendar file",
+        ],
+      },
+      {
+        group: "Owner hub",
+        items: [
+          "Private login for both owners, with passwords they change themselves",
+          "Every host request saved and tracked",
+          "Log bulk prices from Costco, Sam's Club, Walmart, Target and Amazon; it shows the cheapest store per unit",
+          "Watch list of up to 20 items, compared per unit even when pack sizes differ",
+          "Online store prices pulled in through a Google Shopping connection every Monday morning, or on a Refresh tap",
+          "Sales that beat every other price get called out",
+          "Shopping trip planner: the fewest store stops for the best prices, and what skipping a store would cost",
+          "Settings page so the owners update their own site details, no call to me needed",
         ],
       },
     ],
