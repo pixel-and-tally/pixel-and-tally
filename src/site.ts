@@ -186,6 +186,10 @@ export const pixelPieces: Offer[] = [
   },
 ];
 
+/** Bundle savings, shown under the Care prices (Blake, 2026-12-07). */
+export const bundleNote =
+  "Second website? $150 to $300 off the build, and Care is $75 a month. Add a dashboard with your website and save $200.";
+
 export const pixelPlans: Offer[] = [
   {
     name: "Care",

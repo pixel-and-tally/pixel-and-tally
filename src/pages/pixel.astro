@@ -4,7 +4,7 @@ import Tabs from "../components/Tabs.astro";
 import Receipt from "../components/Receipt.astro";
 import AskOwner from "../components/AskOwner.astro";
 import Faq from "../components/Faq.astro";
-import { pixel, pixelPieces, pixelPlans, work } from "../site";
+import { bundleNote, pixel, pixelPieces, pixelPlans, work } from "../site";
 ---
 
 <Base title="Charlotte websites with online booking" description="Websites that take bookings and orders for Charlotte restaurants and small businesses. Fixed prices from $900, launched in about 2 weeks, with $95 monthly care.">
@@ -38,7 +38,10 @@ import { pixel, pixelPieces, pixelPlans, work } from "../site";
   <section class="mx-auto mt-16 grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-2 md:items-start">
     <Receipt title="Pixel / Packages" ticket="No. 01" offers={pixel} tone="pixel" footer="Cheaper than the same pieces" />
     <Receipt title="Pixel / Custom features" ticket="No. 02" offers={pixelPieces} tone="pixel" />
-    <Receipt title="Pixel / Care" ticket="No. 03" offers={pixelPlans} tone="pixel" footer="Cancel any time, 30 days' notice" />
+    <div class="grid gap-4">
+      <Receipt title="Pixel / Care" ticket="No. 03" offers={pixelPlans} tone="pixel" footer="Cancel any time, 30 days' notice" />
+      <p class="px-1">{bundleNote}</p>
+    </div>
   </section>
 
   <section id="work" class="mx-auto mt-20 max-w-6xl scroll-mt-6 px-4 sm:px-6">

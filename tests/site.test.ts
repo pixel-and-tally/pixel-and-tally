@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { buyout, offers, plans, priceAmount, work } from "../src/site";
+import { bundleNote, buyout, offers, plans, priceAmount, work } from "../src/site";
 
 describe("price sheet", () => {
   it("matches the agreed prices", () => {
@@ -24,6 +24,14 @@ describe("price sheet", () => {
       "Dashboard Care": "$150",
       "Automation Care": "$75",
     });
+  });
+});
+
+describe("bundle note", () => {
+  it("states the agreed second-site and dashboard savings", () => {
+    expect(bundleNote).toBe(
+      "Second website? $150 to $300 off the build, and Care is $75 a month. Add a dashboard with your website and save $200.",
+    );
   });
 });
 
