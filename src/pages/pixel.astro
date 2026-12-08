@@ -37,7 +37,9 @@ import { bundleNote, pixel, pixelPieces, pixelPlans, work } from "../site";
 
   <section class="mx-auto mt-16 grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-2 md:items-start">
     <Receipt title="Pixel / Packages" ticket="No. 01" offers={pixel} tone="pixel" footer="Cheaper than the same pieces" />
-    <Receipt title="Pixel / Custom features" ticket="No. 02" offers={pixelPieces} tone="pixel" />
+    <div class="md:row-span-2">
+      <Receipt title="Pixel / Custom features" ticket="No. 02" offers={pixelPieces} tone="pixel" />
+    </div>
     <div class="grid gap-4">
       <Receipt title="Pixel / Care" ticket="No. 03" offers={pixelPlans} tone="pixel" footer="Cancel any time, 30 days' notice" />
       <p class="px-1">{bundleNote}</p>
@@ -63,7 +65,12 @@ import { bundleNote, pixel, pixelPieces, pixelPlans, work } from "../site";
             <p class="font-mono text-xs font-bold uppercase">{w.kind}</p>
             <p class="mt-2 font-display text-3xl font-black uppercase [font-stretch:125%]">{w.name}</p>
             <p class="mt-3 max-w-3xl text-lg">{w.summary}</p>
+            {w.url && <a href={w.url} target="_blank" rel="noopener" class="mt-4 inline-block font-bold underline decoration-accent decoration-[3px]">Visit the site<span class="sr-only"> (opens in a new tab)</span></a>}
             {w.features && (
+              <details class="group mt-5">
+                <summary class="inline-flex cursor-pointer list-none items-center gap-2 font-bold underline decoration-[3px] [&::-webkit-details-marker]:hidden">
+                  See build notes <span aria-hidden="true" class="inline-block transition-transform group-open:rotate-90">&rarr;</span>
+                </summary>
               <div class="mt-6 grid gap-x-10 gap-y-6 font-mono text-[15px] md:grid-cols-2">
                 {w.features.map((f) => (
                   <div class="border-t-2 border-dashed border-hairline pt-4">
@@ -79,13 +86,27 @@ import { bundleNote, pixel, pixelPieces, pixelPlans, work } from "../site";
                   </div>
                 ))}
               </div>
+              </details>
             )}
-            {w.url && <a href={w.url} target="_blank" rel="noopener" class="mt-6 inline-block font-bold underline decoration-accent decoration-[3px]">Visit the site<span class="sr-only"> (opens in a new tab)</span></a>}
           </li>
         ))
       }
     </ul>
   </section>
+
+  <script>
+    // A "See build notes" link to /pixel/#site-name opens that site's notes and scrolls to it.
+    function openNotes() {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const site = id ? document.getElementById(id) : null;
+      const notes = site?.querySelector("details");
+      if (!site || !notes) return;
+      notes.open = true;
+      site.scrollIntoView();
+    }
+    openNotes();
+    addEventListener("hashchange", openNotes);
+  </script>
 
   <section class="mx-auto mt-20 max-w-6xl px-4 sm:px-6">
     <h2 class="text-[clamp(2rem,5vw,3.5rem)]">Fair questions</h2>
