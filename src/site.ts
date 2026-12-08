@@ -545,6 +545,7 @@ export const work: WorkItem[] = [
     summary:
       "A Charlotte graded sports card seller. Every card sits in its own lit display case that flips to the back and shines like a refractor. The owner adds cards from his phone in seconds, and buyers can check out, make an offer or message him on Instagram.",
     url: "https://chromerabilia.blake-499.workers.dev",
+    image: "/work/chromerabilia.webp",
     highlights: ["Snap a phone photo, image processing crops it to the slab", "Type a PSA cert number, the PSA API fills in the card details", "PayPal checkout, offer inbox and Instagram DMs in one portal"],
     features: [
       {
