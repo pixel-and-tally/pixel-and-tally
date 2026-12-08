@@ -154,9 +154,14 @@ const piece = (name: string) => pixelPieces.find((o) => o.name === name)?.price 
                   ))}
                 </ul>
               )}
-              <a href={w.url} class="mt-5 font-bold underline decoration-accent decoration-[3px]">
-                Visit {w.name}<span class="sr-only"> (opens the live site)</span>
-              </a>
+              <p class="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+                <a href={w.url} target="_blank" rel="noopener" class="font-bold underline decoration-accent decoration-[3px]">
+                  Visit {w.name}<span class="sr-only"> (opens the live site in a new tab)</span>
+                </a>
+                <a href={`/pixel/#${w.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} class="font-bold underline decoration-[3px]">
+                  See build notes<span class="sr-only"> for {w.name}</span>
+                </a>
+              </p>
             </div>
           </li>
         ))

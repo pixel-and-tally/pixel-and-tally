@@ -49,7 +49,7 @@ import { bundleNote, pixel, pixelPieces, pixelPlans, work } from "../site";
     <ul class="mt-8 grid gap-6 md:grid-cols-2">
       {
         work.map((w, i) => (
-          <li class:list={["sticker bg-card p-6", w.features ? "md:col-span-2" : i % 2 ? "md:rotate-1" : "md:-rotate-1"]}>
+          <li id={w.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")} class:list={["sticker scroll-mt-6 bg-card p-6", w.features ? "md:col-span-2" : i % 2 ? "md:rotate-1" : "md:-rotate-1"]}>
             {w.image && (
               <img
                 src={w.image}
@@ -80,7 +80,7 @@ import { bundleNote, pixel, pixelPieces, pixelPlans, work } from "../site";
                 ))}
               </div>
             )}
-            {w.url && <a href={w.url} class="mt-6 inline-block font-bold underline decoration-accent decoration-[3px]">Visit the site</a>}
+            {w.url && <a href={w.url} target="_blank" rel="noopener" class="mt-6 inline-block font-bold underline decoration-accent decoration-[3px]">Visit the site<span class="sr-only"> (opens in a new tab)</span></a>}
           </li>
         ))
       }
