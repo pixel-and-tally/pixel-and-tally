@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { parseContact, sendContactEmail } from "../../lib/contact";
+import { type AdminBinding, alertAdmin, parseContact, sendContactEmail } from "../../lib/contact";
 import { availability } from "../../site";
 
 // Runs in the Cloudflare Worker; every other page is static HTML.
@@ -18,7 +18,7 @@ const config = () => ({
 // a plain form post (no JavaScript) gets a redirect instead.
 const wantsJson = (request: Request) => request.headers.get("accept")?.includes("application/json") ?? false;
 
-export const POST: APIRoute = async ({ request, redirect }) => {
+export const POST: APIRoute = async ({ request, redirect, locals }) => {
   const json = wantsJson(request);
   const reply = (status: number, body: Record<string, unknown>, to: string) =>
     json ? Response.json(body, { status }) : redirect(to, 303);
@@ -48,5 +48,8 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     console.error("Contact form: send failed", err);
     return reply(502, { ok: false, error: "send_failed" }, "/contact/?error=1#message");
   }
+  // Phone alert in the admin app (service binding ADMIN, secret NOTIFY_SECRET). Never fails the form.
+  const runtimeEnv = (locals as { runtime?: { env?: { ADMIN?: AdminBinding; NOTIFY_SECRET?: string } } }).runtime?.env;
+  await alertAdmin(result.message, runtimeEnv?.ADMIN, runtimeEnv?.NOTIFY_SECRET ?? process.env.NOTIFY_SECRET);
   return reply(200, { ok: true }, "/thanks/");
 };

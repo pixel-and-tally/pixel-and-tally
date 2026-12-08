@@ -105,3 +105,29 @@ export async function sendContactEmail(
   });
   if (!res.ok) throw new Error(`Resend responded ${res.status}: ${await res.text()}`);
 }
+
+/** A Cloudflare service binding to the P&T Admin Worker (wrangler.jsonc `services`). */
+export type AdminBinding = { fetch: (input: string, init?: RequestInit) => Promise<Response> };
+
+/**
+ * Tells the admin app so Blake gets a phone alert. Best effort: the email already went out, so a
+ * missing binding or secret, or a failed call, is logged and never fails the form.
+ */
+export async function alertAdmin(m: ContactMessage, admin: AdminBinding | undefined, secret: string | undefined): Promise<boolean> {
+  if (!admin || !secret) {
+    console.error("Contact form: admin alert skipped (ADMIN binding or NOTIFY_SECRET not set)");
+    return false;
+  }
+  try {
+    const res = await admin.fetch("https://admin.pixelandtally.com/api/notify", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-notify-secret": secret },
+      body: JSON.stringify({ name: m.name, business: m.business, interest: m.interest, call: callLabel(m) }),
+    });
+    if (!res.ok) console.error("Contact form: admin alert failed", res.status);
+    return res.ok;
+  } catch (err) {
+    console.error("Contact form: admin alert failed", err);
+    return false;
+  }
+}

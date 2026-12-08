@@ -14,5 +14,7 @@
   "assets": { "binding": "ASSETS", "directory": "./dist", "not_found_handling": "404-page" },
   // Keep variables set in the dashboard when a deploy runs.
   "keep_vars": true,
+  // The contact form tells the admin app about new messages and call requests (phone alerts).
+  "services": [{ "binding": "ADMIN", "service": "pixel-and-tally-admin" }],
   "observability": { "enabled": true }
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { contactEmailText, honeypotField, parseContact, sendContactEmail } from "../src/lib/contact";
+import { alertAdmin, contactEmailText, honeypotField, parseContact, sendContactEmail } from "../src/lib/contact";
 import type { Availability } from "../src/lib/schedule";
 
 const cfg: Availability = {
@@ -82,5 +82,24 @@ describe("sendContactEmail", () => {
   it("throws when Resend refuses", async () => {
     const fetcher = vi.fn(async () => new Response("nope", { status: 403 }));
     await expect(sendContactEmail(valid, { apiKey: "k", to: "t", from: "f" }, cfg, now, fetcher)).rejects.toThrow("403");
+  });
+});
+
+describe("alertAdmin", () => {
+  it("posts the note to the admin app with the shared secret", async () => {
+    const calls: [string, RequestInit][] = [];
+    const admin = { fetch: async (u: string, init?: RequestInit) => (calls.push([u, init!]), new Response("OK")) };
+    expect(await alertAdmin(valid, admin, "s3cret")).toBe(true);
+    expect(calls[0][0]).toBe("https://admin.pixelandtally.com/api/notify");
+    expect((calls[0][1].headers as Record<string, string>)["x-notify-secret"]).toBe("s3cret");
+    expect(JSON.parse(String(calls[0][1].body))).toEqual({ name: "Sam Lee", business: "Sam's Tacos", interest: "A new website or booking", call: "" });
+  });
+
+  it("never throws and skips when not set up", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(await alertAdmin(valid, undefined, "s")).toBe(false);
+    expect(await alertAdmin(valid, { fetch: async () => { throw new Error("down"); } }, "s")).toBe(false);
+    expect(await alertAdmin(valid, { fetch: async () => new Response("no", { status: 403 }) }, "s")).toBe(false);
+    spy.mockRestore();
   });
 });
