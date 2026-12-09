@@ -518,6 +518,39 @@ export const work: WorkItem[] = [
     ],
   },
   {
+    name: "Whitesides CPA",
+    kind: "Booking site + logo",
+    summary:
+      "A Charlotte CPA firm for tax preparation, bookkeeping and advisory. Built from scratch with a new logo, a home page that shows the next tax deadlines on their own, and a call picker where clients book time with Lucas in a few taps.",
+    url: "https://whitesidescpa.com",
+    image: "/work/whitesides-cpa.webp",
+    highlights: [
+      { label: "Logo", does: "A new wordmark where the dot on the i is a fishing bobber, plus a matching icon." },
+      { label: "Call booking", does: "Clients pick an open time and Lucas gets the request by email with a calendar invite." },
+      { label: "Tax deadlines", does: "The next IRS dates for the coming year, moved off weekends and holidays automatically." },
+      { label: "Owner hours", does: "Lucas sets his own call hours and days off from his phone." },
+    ],
+    features: [
+      {
+        group: "For clients",
+        items: [
+          "Tax preparation, bookkeeping and advisory, each explained in plain English",
+          "Book a call: pick a topic and an open time, no back and forth",
+          "Rolling 12 months of tax deadlines on the home page",
+          "Save Lucas's contact card to your phone in one tap",
+        ],
+      },
+      {
+        group: "For Lucas",
+        items: [
+          "Every booking emailed to him with a calendar invite attached",
+          "His own login to change call hours and block days off, live right away",
+          "A new logo and icon, designed for the firm",
+        ],
+      },
+    ],
+  },
+  {
     name: "Chromerabilia",
     kind: "Sports card shop + owner portal",
     summary:
