@@ -1,0 +1,90 @@
+---
+// One page per real client site, built from the same `work` list as the home page. Only what shipped is shown.
+import Base from "../../layouts/Base.astro";
+import { work, site } from "../../site";
+
+export function getStaticPaths() {
+  return work.map((w) => ({
+    params: { slug: w.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") },
+    props: { w },
+  }));
+}
+
+const { w } = Astro.props;
+---
+
+<Base
+  title={`${w.name}: ${w.kind} built by Pixel & Tally`}
+  description={`${w.summary.split(". ")[0]}. A real ${w.kind.toLowerCase()} built by ${site.owner} in Charlotte, NC.`}
+>
+  <article class="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
+    <p class="font-mono text-sm font-bold uppercase"><a href="/#work" class="underline decoration-[3px]">Sites I've built</a> / {w.kind}</p>
+    <h1 class="mt-3 max-w-5xl text-[clamp(2.5rem,6vw,5rem)]">{w.name}</h1>
+    <p class="mt-6 max-w-3xl text-lg leading-relaxed">{w.summary}</p>
+    <p class="mt-5">
+      <a href={w.url} target="_blank" rel="noopener" class="font-bold underline decoration-accent decoration-[3px]">
+        Visit {w.name}<span class="sr-only"> (opens the live site in a new tab)</span>
+      </a>
+    </p>
+
+    {
+      w.image && (
+        <img
+          src={w.image}
+          alt={`The ${w.name} home page`}
+          width="960"
+          height="540"
+          class="sticker mt-10 aspect-video w-full max-w-3xl border-[3px] border-ink object-cover object-top"
+        />
+      )
+    }
+
+    {
+      w.highlights && (
+        <section class="mt-14">
+          <h2 class="text-[clamp(1.75rem,4vw,2.5rem)]">What it does for the owner</h2>
+          <ul class="mt-6 grid gap-5 font-mono text-[15px] md:grid-cols-2">
+            {w.highlights.map((h) => (
+              <li class="sticker bg-card p-5">
+                <strong class="block">{h.label}</strong>
+                {h.does}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      w.features && (
+        <section class="mt-14">
+          <h2 class="text-[clamp(1.75rem,4vw,2.5rem)]">What went into it</h2>
+          <div class="mt-6 grid gap-x-10 gap-y-6 font-mono text-[15px] md:grid-cols-2">
+            {w.features.map((f) => (
+              <div class="border-t-2 border-dashed border-hairline pt-4">
+                <p class="text-xs font-bold uppercase">{f.group}</p>
+                <ul class="mt-3 space-y-2">
+                  {f.items.map((item) => (
+                    <li class="flex gap-3">
+                      <span aria-hidden="true" class="font-bold">1x</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="sticker my-16 bg-card p-6">
+      <h2 class="text-[clamp(1.75rem,4vw,2.5rem)]">Want one like this?</h2>
+      <p class="mt-3 max-w-2xl text-lg">Prices are on the page and I do the work myself. Tell me about your business and I'll tell you what it would take.</p>
+      <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+        <a href="/contact/" class="font-bold underline decoration-accent decoration-[3px]">Get in touch</a>
+        <a href="/pixel/" class="font-bold underline decoration-[3px]">See prices</a>
+      </p>
+    </section>
+  </article>
+</Base>

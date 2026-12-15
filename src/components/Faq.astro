@@ -1,8 +1,20 @@
 ---
 // "Fair questions": the things owners check before hiring anyone for a website. Plain <details>, no script.
 import { faqs } from "../site";
+
+// Same questions and answers as on the page, so Google can show them under the search result.
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
 ---
 
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
 <div class="grid items-start gap-5 md:grid-cols-2">
   {
     faqs.map((f) => (

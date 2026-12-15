@@ -158,8 +158,8 @@ const piece = (name: string) => pixelPieces.find((o) => o.name === name)?.price 
                 <a href={w.url} target="_blank" rel="noopener" class="font-bold underline decoration-accent decoration-[3px]">
                   Visit {w.name}<span class="sr-only"> (opens the live site in a new tab)</span>
                 </a>
-                <a href={`/pixel/#${w.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} class="font-bold underline decoration-[3px]">
-                  See build notes<span class="sr-only"> for {w.name}</span>
+                <a href={`/work/${w.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/`} class="font-bold underline decoration-[3px]">
+                  Read the case study<span class="sr-only"> for {w.name}</span>
                 </a>
               </p>
             </div>

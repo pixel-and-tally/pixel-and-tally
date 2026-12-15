@@ -652,6 +652,10 @@ export const work: WorkItem[] = [
 // Questions a careful owner asks before hiring anyone for a website. Answers only say what is true today.
 export const faqs = [
   {
+    q: "How much does a website cost in Charlotte?",
+    a: "A Starter Site is $1,800 (up to 5 pages with booking or ordering, about 2 weeks) and a Booking Site is $3,200 (up to 10 pages with deposits, 3 to 4 weeks). Or build it piece by piece: $900 for a one-page Base Site, then $225 for each extra page, $350 for a booking calendar and $400 for payments. Every site also needs a Care plan at $95 a month, which covers hosting, security, backups and a monthly call. The price I quote is the price you pay.",
+  },
+  {
     q: "Who owns what?",
     a: "Your domain and your content are yours: the name, the words, the photos and the logo. The site itself, with its booking, payments and forms, runs on my systems as part of Care.",
   },
