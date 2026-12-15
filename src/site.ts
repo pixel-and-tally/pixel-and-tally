@@ -221,7 +221,7 @@ export const tally: Offer[] = [
     price: "$300",
     cadence: "one-time",
     summary:
-      "We pull your POS, booking or spreadsheet exports, you and I talk for an hour, and you get one page with the 3 changes worth making.",
+      "I pull your POS, booking or spreadsheet exports, you and I talk for an hour, and you get one page with the 3 changes worth making.",
     includes: [],
     turnaround: "about 1 week",
   },
@@ -311,12 +311,12 @@ export const steps = [
     body: "One page with the scope, the price and the launch date. It doesn't change later.",
   },
   {
-    title: "We build it",
+    title: "I build it",
     body: "You see it come together and you can text me any time. One round of changes is included.",
   },
   {
     title: "Launch",
-    body: "We launch it, I walk you through it, and Care keeps it running and up to date every month.",
+    body: "I launch it, walk you through it, and Care keeps it running and up to date every month.",
   },
 ] as const;
 
@@ -347,12 +347,12 @@ export const expertise = [
   {
     area: "Data & dashboards",
     detail:
-      "Custom live dashboards we build and host, with no license to buy, fed by SQL that cleans and joins your messy exports. Years of Tableau and Power BI too, if you already use them.",
+      "Custom live dashboards I build and host, with no license to buy, fed by SQL that cleans and joins your messy exports. Years of Tableau and Power BI too, if you already use them.",
   },
   {
     area: "Automation & APIs",
     detail:
-      "Twilio texts, Google Shopping prices, PSA card lookups, scheduled emails and Zapier workflows. If a tool has an API, we can make it talk.",
+      "Twilio texts, Google Shopping prices, PSA card lookups, scheduled emails and Zapier workflows. If a tool has an API, I can make it talk.",
   },
   {
     area: "Money side",
@@ -653,7 +653,7 @@ export const work: WorkItem[] = [
 export const faqs = [
   {
     q: "Who owns what?",
-    a: "Your domain and your content are yours: the name, the words, the photos and the logo. The site itself, with its booking, payments and forms, runs on our systems as part of Care.",
+    a: "Your domain and your content are yours: the name, the words, the photos and the logo. The site itself, with its booking, payments and forms, runs on my systems as part of Care.",
   },
   {
     q: "Are domains and other app fees included?",
@@ -665,7 +665,7 @@ export const faqs = [
   },
   {
     q: "What if I stop paying for Care?",
-    a: `No hard feelings. Your domain stays yours and I help you point it wherever you like. The site, booking, payments and forms run on our systems, so they switch off when Care ends, with 30 days' notice. Want to keep the site? Buy a copy of the files for ${buyout.percent}% of what you paid for the build (${buyout.minimum} minimum). My accounts don't come with it, so booking and payments get reconnected on your end.`,
+    a: `No hard feelings. Your domain stays yours and I help you point it wherever you like. The site, booking, payments and forms run on my systems, so they switch off when Care ends, with 30 days' notice. Want to keep the site? Buy a copy of the files for ${buyout.percent}% of what you paid for the build (${buyout.minimum} minimum). My accounts don't come with it, so booking and payments get reconnected on your end.`,
   },
   {
     q: "How do changes work after launch?",
