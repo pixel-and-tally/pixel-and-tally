@@ -19,6 +19,7 @@ describe("price sheet", () => {
       "Owner Dashboard": "$1,500",
       "Workflow Setup": "$450",
       "API Connection": "From $800",
+      "Draft Builder": "From $1,500",
       Care: "$95",
       "Care Plus": "$245",
       "Dashboard Care": "$150",

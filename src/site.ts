@@ -283,6 +283,22 @@ export const automations: Offer[] = [
     ],
     turnaround: "about 2 weeks",
   },
+  {
+    name: "Draft Builder",
+    price: "From $1,500",
+    cadence: "one-time",
+    summary:
+      "For the paperwork you fill out the same way every time: quotes, proposals, reports. It takes your notes, forms and photos and lays out a finished draft in your format. You check it and send it.",
+    includes: [
+      "Example: a contractor's walkthrough notes and photos become a written quote",
+      "Example: a cleaning crew's checklist and photos become a job report for the customer",
+      "Example: a property manager's move-out notes become an inspection report with photos",
+      "Example: a restaurant's weekly sales become next week's prep and order sheet",
+      "Hosted on a private login page, with your files kept apart and deleted on a schedule",
+      "Upkeep and running costs covered by Care ($95/mo)",
+    ],
+    turnaround: "about 2 weeks",
+  },
 ];
 
 export const steps = [
@@ -488,6 +504,7 @@ export const work: WorkItem[] = [
       { label: "Automatic emails", does: "Order received, payment reminders, and a 7 AM to-do list for the owner every weekday." },
       { label: "Wix move", does: "Moved off Wix with all 40+ old links still landing on the right page." },
       { label: "Owner dashboard", does: "Every order tracked from paid to delivered, with each client's files and messages in one place." },
+      { label: "Order prep", does: "Each order's files, questionnaire answers and notes are organized in one place before she starts." },
     ],
     features: [
       {
