@@ -209,6 +209,12 @@ export const pixelPlans: Offer[] = [
   },
 ];
 
+// Demo on sample data (made-up restaurant), linked from the Tally tab. Code: ../tally-demo.
+export const tallyDemo = {
+  dashboard: "https://tally-demo.blake-499.workers.dev/",
+  checkup: "https://tally-demo.blake-499.workers.dev/checkup/",
+};
+
 export const tally: Offer[] = [
   {
     name: "Data Checkup",

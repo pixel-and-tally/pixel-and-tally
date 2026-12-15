@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Tabs from "../components/Tabs.astro";
 import Receipt from "../components/Receipt.astro";
 import AskOwner from "../components/AskOwner.astro";
-import { tally, tallyPlans, automations } from "../site";
+import { tally, tallyPlans, automations, tallyDemo } from "../site";
 
 const questions = [
   "Which nights are worth staying open?",
@@ -51,6 +51,33 @@ const tilt = ["-rotate-2", "rotate-1", "rotate-2", "-rotate-1"];
       <p class="text-lg leading-relaxed">
         Not sure you need a dashboard? Start with the checkup. It's the fastest way to see what your data can tell you.
       </p>
+      <div class="sticker bg-card p-6">
+        <p class="text-lg leading-relaxed">
+          See one first. This demo runs on sample data for a made-up Charlotte restaurant: weekly sales, best and worst
+          sellers, labor %, busy hours, and catering vs dine-in. Open it on your phone.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-4">
+          {
+            [
+              { href: tallyDemo.dashboard, label: "Sample dashboard", bg: "bg-accent-2" },
+              { href: tallyDemo.checkup, label: "Sample checkup", bg: "bg-card" },
+            ].map((l) => (
+              <a
+                href={l.href}
+                target="_blank"
+                rel="noopener"
+                class:list={[
+                  "inline-flex items-center justify-center rounded-control border-[3px] border-ink px-6 py-3 font-extrabold uppercase tracking-wide shadow-hard-sm transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard",
+                  l.bg,
+                ]}
+              >
+                {l.label}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
     </div>
   </section>
 
